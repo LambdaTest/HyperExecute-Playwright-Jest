@@ -1,15 +1,15 @@
-// Needs to be higher than the default Playwright timeout
 jest.setTimeout(40 * 1000)
 
-describe("Google", () => {
-  failedCount = 0;
+describe('Sample ToDo app', () => {
   beforeAll(async () => {
-    await page.goto('https://google.com')
+    await page.goto('https://www.testmuai.com/selenium-playground/todo-app/')
   })
-  it('title should match HyperExecute Blog - Google Search', async () => {
-    await page.type('textarea[name="q"]', "HyperExecute Blog");
-    await page.press('textarea[name="q"]', "Enter");
-    expect(await page.title()).toBe('HyperExecute Blog - Google Search');
-    await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setSessionStatus',arguments: {status: 'passed',reason: 'Test assertion passed'}})}`);
+
+  it('adds the HyperExecute Blog item', async () => {
+    await page.fill('#sampletodotext', 'HyperExecute Blog')
+    await page.click('#addbutton')
+    await page.waitForSelector('text=6 of 6 tasks remaining')
+    expect(await page.textContent('body')).toContain('HyperExecute Blog')
+    await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setTestStatus', arguments: {status: 'passed', remark: 'Item added'}})}`)
   })
 })
