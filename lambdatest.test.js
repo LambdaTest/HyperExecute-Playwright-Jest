@@ -2,7 +2,7 @@ jest.setTimeout(40 * 1000)
 
 describe('Sample ToDo app', () => {
   beforeAll(async () => {
-    await page.goto('https://www.testmuai.com/selenium-playground/todo-app/')
+    await page.goto('https://www.testmuai.com/selenium-playground/todo-app/', { waitUntil: 'networkidle' })
   })
 
   it('adds the Lambdatest item', async () => {
