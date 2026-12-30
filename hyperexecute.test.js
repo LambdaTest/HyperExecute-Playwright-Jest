@@ -1,15 +1,20 @@
-// Needs to be higher than the default Playwright timeout
 jest.setTimeout(40 * 1000)
 
-describe("Google", () => {
-  failedCount = 0;
+describe('Sample ToDo app', () => {
   beforeAll(async () => {
-    await page.goto('https://google.com')
+    await page.goto('https://www.testmuai.com/selenium-playground/todo-app/', { waitUntil: 'networkidle' })
   })
-  it('title should match HyperExecute - Google Search', async () => {
-    await page.type('textarea[name="q"]', "HyperExecute");
-    await page.press('textarea[name="q"]', "Enter");
-    expect(await page.title()).toBe('HyperExecute - Google Search');
-    await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setSessionStatus',arguments: {status: 'passed',reason: 'Test assertion passed'}})}`);
+
+  it('adds the HyperExecute item', async () => {
+    try {
+      await page.fill('#sampletodotext', 'HyperExecute')
+      await page.click('#addbutton')
+      await page.waitForSelector('text=6 of 6 tasks remaining')
+      expect((await page.textContent('li.todo-item:last-child')).trim()).toBe('HyperExecute')
+      await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setTestStatus', arguments: {status: 'passed', remark: 'Item added'}})}`)
+    } catch (error) {
+      await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setTestStatus', arguments: {status: 'failed', remark: error.message}})}`)
+      throw error
+    }
   })
 })

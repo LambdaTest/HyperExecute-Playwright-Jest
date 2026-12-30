@@ -4,10 +4,14 @@ matrix:
   os: [win]
   files: ["hypblogsearch.test.js","ltblogsearch.test.js","hyperexecute.test.js","lambdatest.test.js"]
 runson: ${matrix.os}
+runtime:
+  - language: node
+    version: "22"
+
 pre:
   - npm install
   - npx playwright install
-cacheKey: '{{ checksum "package-lock.json" }}'
+cacheKey: 'win-{{ checksum "package-lock.json" }}'
 cacheDirectories:
   - node_modules
 testSuites:
