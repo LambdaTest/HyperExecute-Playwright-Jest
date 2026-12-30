@@ -6,10 +6,15 @@ describe('Sample ToDo app', () => {
   })
 
   it('adds the HyperExecute Blog item', async () => {
-    await page.fill('#sampletodotext', 'HyperExecute Blog')
-    await page.click('#addbutton')
-    await page.waitForSelector('text=6 of 6 tasks remaining')
-    expect(await page.textContent('body')).toContain('HyperExecute Blog')
-    await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setTestStatus', arguments: {status: 'passed', remark: 'Item added'}})}`)
+    try {
+      await page.fill('#sampletodotext', 'HyperExecute Blog')
+      await page.click('#addbutton')
+      await page.waitForSelector('text=6 of 6 tasks remaining')
+      expect((await page.textContent('li.todo-item:last-child')).trim()).toBe('HyperExecute Blog')
+      await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setTestStatus', arguments: {status: 'passed', remark: 'Item added'}})}`)
+    } catch (error) {
+      await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setTestStatus', arguments: {status: 'failed', remark: error.message}})}`)
+      throw error
+    }
   })
 })

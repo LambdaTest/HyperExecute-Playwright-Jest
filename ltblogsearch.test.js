@@ -6,10 +6,15 @@ describe('Sample ToDo app', () => {
   })
 
   it('adds the Lambdatest Blog item', async () => {
-    await page.fill('#sampletodotext', 'Lambdatest Blog')
-    await page.click('#addbutton')
-    await page.waitForSelector('text=6 of 6 tasks remaining')
-    expect(await page.textContent('body')).toContain('Lambdatest Blog')
-    await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setTestStatus', arguments: {status: 'passed', remark: 'Item added'}})}`)
+    try {
+      await page.fill('#sampletodotext', 'Lambdatest Blog')
+      await page.click('#addbutton')
+      await page.waitForSelector('text=6 of 6 tasks remaining')
+      expect((await page.textContent('li.todo-item:last-child')).trim()).toBe('Lambdatest Blog')
+      await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setTestStatus', arguments: {status: 'passed', remark: 'Item added'}})}`)
+    } catch (error) {
+      await page.evaluate(_ => {}, `lambdatest_action: ${JSON.stringify({action: 'setTestStatus', arguments: {status: 'failed', remark: error.message}})}`)
+      throw error
+    }
   })
 })
